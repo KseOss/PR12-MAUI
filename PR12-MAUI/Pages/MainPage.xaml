@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PR12_MAUI.Pages.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Zavod">
+
+    <VerticalStackLayout Padding="12" Spacing="10">
+
+        <Label Text="Завод: список станков (вариант 15)"
+               FontSize="20"
+               FontAttributes="Bold" />
+
+        <Frame Padding="10" CornerRadius="10">
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Общее время простоя на заводе:"
+                       FontAttributes="Bold" />
+                <Label x:Name="TotalDowntimeLabel"
+                       Text="0 ч"
+                       FontSize="16" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <ListView x:Name="StanokList"
+                  HasUnevenRows="True"
+                  SelectionMode="Single"
+                  ItemTapped="OnItemTapped">
+
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <TextCell Text="{Binding Name}"
+                              Detail="{Binding ShortInfo}" />
+                </DataTemplate>
+            </ListView.ItemTemplate>
+
+        </ListView>
+
+        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+            <Button Grid.Column="0" Text="Добавить" Clicked="OnAddClicked"/>
+            <Button Grid.Column="1" Text="Редакт." Clicked="OnEditClicked"/>
+            <Button Grid.Column="2" Text="Удалить" Clicked="OnDeleteClicked"/>
+        </Grid>
+
+        <Label Text="Подсказка: нажми на станок — откроется просмотр."
+               FontSize="13"
+               Opacity="0.8" />
+
+    </VerticalStackLayout>
+</ContentPage>

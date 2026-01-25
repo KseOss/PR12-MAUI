@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PR12_MAUI.Pages.AddEditPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="AddEdit">
+
+    <VerticalStackLayout Padding="12" Spacing="10">
+
+        <Label x:Name="TitleLabel"
+               Text="Добавление / Редактирование"
+               FontSize="20"
+               FontAttributes="Bold" />
+
+        <Frame Padding="12" CornerRadius="10">
+            <VerticalStackLayout Spacing="10">
+
+                <Label Text="Наименование станка" />
+                <Entry x:Name="NameEntry"
+                       Placeholder="Например: Станок токарный ..."
+                       />
+
+                <Label Text="Время простоя в месяц (часы)" />
+                <Entry x:Name="DowntimeEntry"
+                       Placeholder="Например: 12"
+                       Keyboard="Numeric" />
+
+                <Label Text="Время работы в месяц (часы)" />
+                <Entry x:Name="WorkEntry"
+                       Placeholder="Например: 160"
+                       Keyboard="Numeric" />
+
+            </VerticalStackLayout>
+        </Frame>
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+            <Button Grid.Column="0" Text="Сохранить" Clicked="OnSaveClicked"/>
+            <Button Grid.Column="1" Text="Отмена" Clicked="OnCancelClicked"/>
+        </Grid>
+
+    </VerticalStackLayout>
+</ContentPage>

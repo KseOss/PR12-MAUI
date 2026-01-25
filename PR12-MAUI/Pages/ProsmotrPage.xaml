@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PR12_MAUI.Pages.ProsmotrPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Prosmotr">
+
+    <VerticalStackLayout Padding="12" Spacing="12">
+
+        <Label Text="Подробная информация о станке"
+               FontSize="20"
+               FontAttributes="Bold" />
+
+        <Frame Padding="12" CornerRadius="10">
+            <VerticalStackLayout Spacing="8">
+
+                <Label Text="Наименование:" FontAttributes="Bold"/>
+                <Label x:Name="NameLabel" />
+
+                <Label Text="Время простоя в месяц (часы):" FontAttributes="Bold"/>
+                <Label x:Name="DowntimeLabel" />
+
+                <Label Text="Время работы в месяц (часы):" FontAttributes="Bold"/>
+                <Label x:Name="WorkLabel" />
+
+            </VerticalStackLayout>
+        </Frame>
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+            <Button Grid.Column="0" Text="Редактировать" Clicked="OnEditClicked"/>
+            <Button Grid.Column="1" Text="Удалить" Clicked="OnDeleteClicked"/>
+        </Grid>
+
+    </VerticalStackLayout>
+</ContentPage>
